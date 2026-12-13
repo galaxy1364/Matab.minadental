@@ -1,0 +1,4 @@
+<resources>
+    <string name="supabase_url" translatable="false">https://minadental.supabase.co</string>
+    <string name="supabase_anon_key" translatable="false">eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1pbmFkZW50YWwiLCJyb2xlIjoiYW5vbiIsImlhdCI6MTc0MDAwMDAwMCwiZXhwIjoy0jM0NTY3ODkwfQ.mock_anon_key_for_minadental_v13_supabase</string>
+</resources>

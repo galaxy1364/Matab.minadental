@@ -584,6 +584,26 @@ fun AdminManagementScreen(
             }
         }
 
+        // 6. Version & Build Badge
+        item {
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                Text(
+                    text = "نسخه برنامه: ${com.example.BuildConfig.VERSION_NAME} (بیلد ${com.example.BuildConfig.VERSION_CODE})",
+                    style = MaterialTheme.typography.labelMedium.copy(fontFamily = JetBrainsMonoFontFamily),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Text(
+                    text = "سیستم هوشمند مدیریت مطب و کلینیک • به‌روزرسانی خودکار فعال",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+            }
+        }
+
         item { Spacer(modifier = Modifier.height(72.dp)) }
     }
 
