@@ -1,0 +1,6 @@
+{
+  "name": "مدیریت مطب",
+  "description": "سامانه جامع مدیریت مطب، پرونده بیماران، نوبت‌دهی و نسخه‌نویسی با دسترسی کامل پزشک و مدیر",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

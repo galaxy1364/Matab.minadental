@@ -1,0 +1,201 @@
+{
+  "entities": {
+    "ClinicProfile": {
+      "title": "ClinicProfile",
+      "description": "Doctor and Clinic Administrator workspace profile with practice metadata and default visit fees.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the Clinic Doctor/Admin owner." },
+        "clinicName": { "type": "string", "description": "Clinic or medical office title." },
+        "doctorName": { "type": "string", "description": "Attending physician full name." },
+        "specialty": { "type": "string", "description": "Medical specialty." },
+        "medicalLicenseNo": { "type": "string", "description": "Medical Council license number." },
+        "phone": { "type": "string", "description": "Clinic contact phone number." },
+        "address": { "type": "string", "description": "Clinic street address." },
+        "defaultVisitFee": { "type": "integer", "description": "Default consultation fee in Toman." },
+        "role": { "type": "string", "enum": ["DOCTOR_ADMIN"], "description": "Workspace privilege role." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when created." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when last updated." }
+      },
+      "required": ["userId", "clinicName", "doctorName", "role", "defaultVisitFee", "createdAt", "updatedAt"]
+    },
+    "Patient": {
+      "title": "Patient",
+      "description": "Electronic medical record for a registered patient including Iranian insurance coverage.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner clinic UID." },
+        "fullName": { "type": "string", "description": "Patient full name." },
+        "nationalCode": { "type": "string", "description": "National ID code." },
+        "phone": { "type": "string", "description": "Patient phone number." },
+        "age": { "type": "integer", "description": "Patient age in years." },
+        "gender": { "type": "string", "enum": ["MALE", "FEMALE", "OTHER"], "description": "Patient gender." },
+        "bloodType": {
+          "type": "string",
+          "enum": ["A_POS", "A_NEG", "B_POS", "B_NEG", "AB_POS", "AB_NEG", "O_POS", "O_NEG", "UNKNOWN"],
+          "description": "Patient blood type."
+        },
+        "insuranceType": {
+          "type": "string",
+          "enum": ["NONE", "TAMIN", "SALAMAT", "NIROO", "TAKMILI", "OTHER"],
+          "description": "Iranian basic or supplementary insurance provider."
+        },
+        "allergies": { "type": "string", "description": "Known drug or food allergies." },
+        "chronicConditions": { "type": "string", "description": "Chronic medical conditions." },
+        "notes": { "type": "string", "description": "Clinical remarks." },
+        "archived": { "type": "boolean", "description": "Soft-delete archive flag for medical record retention." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when created." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when last updated." }
+      },
+      "required": ["userId", "fullName", "age", "gender", "bloodType", "createdAt", "updatedAt"]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Scheduled clinic appointment, queue state, and insurance-split billing record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner clinic UID." },
+        "patientId": { "type": "string", "description": "Referenced patient document ID." },
+        "patientName": { "type": "string", "description": "Denormalized patient name for queue display." },
+        "visitReason": { "type": "string", "description": "Chief complaint or visit reason." },
+        "dateLabel": { "type": "string", "description": "Appointment Jalali date string." },
+        "timeSlot": { "type": "string", "description": "Appointment time slot string." },
+        "status": {
+          "type": "string",
+          "enum": ["WAITING", "IN_PROGRESS", "COMPLETED", "CANCELLED"],
+          "description": "Queue status."
+        },
+        "feeToman": { "type": "integer", "description": "Patient payable fee in Toman." },
+        "insuranceShareToman": { "type": "integer", "description": "Covered insurance share in Toman." },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["UNPAID", "PAID", "INSURANCE"],
+          "description": "Billing status."
+        },
+        "doctorNotes": { "type": "string", "description": "Consultation summary notes." },
+        "archived": { "type": "boolean", "description": "Soft-delete archive flag." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when created." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when last updated." }
+      },
+      "required": ["userId", "patientId", "patientName", "visitReason", "dateLabel", "timeSlot", "status", "feeToman", "paymentStatus", "createdAt", "updatedAt"]
+    },
+    "Prescription": {
+      "title": "Prescription",
+      "description": "Clinical prescription with vitals, diagnosis, and structured medication lines.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner clinic UID." },
+        "patientId": { "type": "string", "description": "Referenced patient document ID." },
+        "patientName": { "type": "string", "description": "Denormalized patient name." },
+        "diagnosis": { "type": "string", "description": "Clinical diagnosis." },
+        "bloodPressure": { "type": "string", "description": "Recorded blood pressure." },
+        "heartRate": { "type": "integer", "description": "Heart rate in bpm." },
+        "temperatureC": { "type": "string", "description": "Body temperature in Celsius." },
+        "medications": { "type": "array", "description": "List of prescribed medication lines." },
+        "instructions": { "type": "string", "description": "Follow-up and lifestyle instructions." },
+        "visitDateLabel": { "type": "string", "description": "Visit Jalali date string." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when created." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when last updated." }
+      },
+      "required": ["userId", "patientId", "patientName", "diagnosis", "heartRate", "medications", "visitDateLabel", "createdAt", "updatedAt"]
+    },
+    "ClinicStaff": {
+      "title": "ClinicStaff",
+      "description": "Clinic staff and administrative permissions roster managed by the Doctor/Admin.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner clinic UID." },
+        "fullName": { "type": "string", "description": "Staff member full name." },
+        "roleTitle": {
+          "type": "string",
+          "enum": ["DOCTOR", "ADMIN_MANAGER", "RECEPTIONIST", "NURSE"],
+          "description": "Assigned clinic role."
+        },
+        "phone": { "type": "string", "description": "Staff contact phone." },
+        "canEditPatients": { "type": "boolean", "description": "Whether staff can modify patient records." },
+        "canManageBilling": { "type": "boolean", "description": "Whether staff can manage billing and cheques." },
+        "active": { "type": "boolean", "description": "Whether staff access is active." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when created." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when last updated." }
+      },
+      "required": ["userId", "fullName", "roleTitle", "canEditPatients", "canManageBilling", "active", "createdAt", "updatedAt"]
+    },
+    "PatientCheck": {
+      "title": "PatientCheck",
+      "description": "Iranian Sayadi patient cheque record with due date tracking and clearing status.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner clinic UID." },
+        "patientId": { "type": "string", "description": "Referenced patient document ID." },
+        "patientName": { "type": "string", "description": "Denormalized patient full name." },
+        "sayadiId": { "type": "string", "description": "16-digit Iranian Sayadi cheque ID." },
+        "chequeNumber": { "type": "string", "description": "Serial cheque number." },
+        "bankName": { "type": "string", "description": "Issuing bank name." },
+        "branchName": { "type": "string", "description": "Bank branch name." },
+        "issuerName": { "type": "string", "description": "Account holder / cheque issuer full name." },
+        "amountToman": { "type": "integer", "description": "Cheque amount in Toman." },
+        "dueDateLabel": { "type": "string", "description": "Jalali maturity due date (YYYY/MM/DD)." },
+        "status": {
+          "type": "string",
+          "enum": ["HELD", "DEPOSITED", "CLEARED", "BOUNCED", "RETURNED"],
+          "description": "Cheque clearing lifecycle status."
+        },
+        "notes": { "type": "string", "description": "Financial remarks or installment reference." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when created." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when last updated." }
+      },
+      "required": ["userId", "patientId", "patientName", "chequeNumber", "bankName", "issuerName", "amountToman", "dueDateLabel", "status", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable append-only security and clinical audit log entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner clinic UID." },
+        "actorName": { "type": "string", "description": "Operator display name (Doctor or Staff)." },
+        "actorRole": { "type": "string", "description": "Operator role label at the time of action." },
+        "actionType": {
+          "type": "string",
+          "enum": ["CREATE", "UPDATE", "ARCHIVE", "RESTORE", "DELETE", "STATUS_CHANGE", "PAYMENT", "SECURITY", "EXPORT"],
+          "description": "Categorized audit event type."
+        },
+        "targetCollection": { "type": "string", "description": "Affected clinic entity or module." },
+        "targetId": { "type": "string", "description": "Document ID of the affected entity if applicable." },
+        "targetLabel": { "type": "string", "description": "Human-readable target label (e.g., patient name)." },
+        "summary": { "type": "string", "description": "Localized summary of the event." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when logged." }
+      },
+      "required": ["userId", "actorName", "actorRole", "actionType", "targetCollection", "summary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/ClinicProfile" },
+      "description": "Doctor and Admin clinic workspace profile isolated per authenticated user."
+    },
+    "/users/{userId}/patients/{patientId}": {
+      "schema": { "$ref": "#/entities/Patient" },
+      "description": "Patients registered under the clinic workspace."
+    },
+    "/users/{userId}/appointments/{appointmentId}": {
+      "schema": { "$ref": "#/entities/Appointment" },
+      "description": "Clinic appointments and visit queue."
+    },
+    "/users/{userId}/prescriptions/{prescriptionId}": {
+      "schema": { "$ref": "#/entities/Prescription" },
+      "description": "Digital medical prescriptions issued by the doctor."
+    },
+    "/users/{userId}/staff/{staffId}": {
+      "schema": { "$ref": "#/entities/ClinicStaff" },
+      "description": "Clinic staff members and role permissions managed by the Doctor/Admin."
+    },
+    "/users/{userId}/checks/{checkId}": {
+      "schema": { "$ref": "#/entities/PatientCheck" },
+      "description": "Patient Sayadi cheques and installment receivables managed by the clinic."
+    },
+    "/users/{userId}/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Append-only immutable audit log tracking clinical, billing, and security events."
+    }
+  }
+}
